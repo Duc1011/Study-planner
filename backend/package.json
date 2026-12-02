@@ -1,0 +1,41 @@
+{
+  "name": "study-planner-backend",
+  "version": "1.0.0",
+  "description": "Backend API cho hệ thống quản lý học tập sinh viên — Study Planner",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "nodemon src/app.js",
+    "start": "node src/app.js",
+    "kill-port": "powershell -Command \"Stop-Process -Id (Get-NetTCPConnection -LocalPort 3000 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess) -Force -ErrorAction SilentlyContinue; Write-Host 'Port 3000 da duoc giai phong!'\"",
+    "dev:fresh": "npm run kill-port && npm run dev",
+    "db:push": "npx prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "npx prisma studio"
+  },
+  "keywords": [
+    "study-planner",
+    "education",
+    "nodejs",
+    "express",
+    "mongodb",
+    "prisma"
+  ],
+  "author": "Ngô Tấn Đức - 23090008",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-validator": "^7.2.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^7.3.0",
+    "multer": "^2.2.0",
+    "nodemailer": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7",
+    "prisma": "^5.22.0"
+  }
+}

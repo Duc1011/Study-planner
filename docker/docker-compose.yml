@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+  # ── Backend API ────────────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: study_planner_api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      FRONTEND_ORIGIN: http://localhost
+      DATABASE_URL: "mongodb://host.docker.internal:27017/study_planner"
+    env_file:
+      - ../backend/.env
+    networks:
+      - study_planner_net
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # ── Frontend (static via nginx) ────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: study_planner_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ../frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - study_planner_net
+    depends_on:
+      - backend
+
+networks:
+  study_planner_net:
+    driver: bridge

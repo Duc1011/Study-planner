@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập | Study Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+  <main class="w-full max-w-[560px]">
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-xl shadow-slate-200/70 px-10 py-11">
+      <h1 class="text-xl font-bold text-slate-950 text-center">Đăng nhập vào StudyPlanner</h1>
+
+      <form id="login-form" class="mt-7 space-y-4">
+        <input id="input-email" type="email" name="email" required autocomplete="email"
+          class="w-full h-14 px-4 border border-slate-300 rounded-2xl text-slate-950 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-600 transition"
+          placeholder="Email" />
+
+        <div class="relative">
+          <input id="input-password" type="password" name="password" required minlength="6" autocomplete="current-password"
+            class="w-full h-14 px-4 pr-20 border border-slate-300 rounded-2xl text-slate-950 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-600 transition"
+            placeholder="Mật khẩu" />
+          <button type="button" id="btn-toggle-password"
+            class="absolute inset-y-0 right-0 px-5 text-sm font-semibold text-slate-500 hover:text-slate-900">
+            Hiện
+          </button>
+        </div>
+
+        <div id="login-error" class="hidden items-start gap-2 px-4 py-3 rounded-2xl bg-red-50 border border-red-200">
+          <span class="text-red-500 text-base shrink-0">!</span>
+          <p id="login-error-text" class="text-sm text-red-700 font-medium"></p>
+        </div>
+
+        <button type="submit" id="btn-login"
+          class="w-full h-12 bg-blue-600 text-white font-bold rounded-full hover:bg-blue-700 active:scale-[.99] transition disabled:opacity-60">
+          Đăng nhập
+        </button>
+      </form>
+
+      <div class="mt-3">
+        <a id="forgot-link" href="forgot-password.html"
+          class="flex h-11 w-full items-center justify-center rounded-full bg-slate-100 text-sm font-bold text-slate-950 hover:bg-slate-200 transition">
+          Quên mật khẩu?
+        </a>
+      </div>
+
+      <div class="my-8 h-px bg-slate-200"></div>
+
+      <a href="register.html"
+        class="flex h-11 w-full items-center justify-center rounded-full border border-blue-600 text-sm font-bold text-blue-600 hover:bg-blue-50 transition">
+        Tạo tài khoản mới
+      </a>
+
+      <div class="mt-7 flex items-center justify-center gap-2 text-sm font-semibold text-slate-700">
+        <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-blue-600 text-white">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </span>
+        <span>StudyPlanner</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="../assets/js/ui.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/constants.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    Store.load();
+    if (Auth.isLoggedIn()) Auth.redirectByRole();
+
+    const loginForm = document.getElementById('login-form');
+    const loginErrBox = document.getElementById('login-error');
+    const loginErrText = document.getElementById('login-error-text');
+    const inputEmail = document.getElementById('input-email');
+    const inputPwd = document.getElementById('input-password');
+    const btnLogin = document.getElementById('btn-login');
+    const btnTogglePassword = document.getElementById('btn-toggle-password');
+    const forgotLink = document.getElementById('forgot-link');
+
+    function showLoginError(msg) {
+      loginErrText.textContent = msg;
+      loginErrBox.classList.remove('hidden');
+      loginErrBox.classList.add('flex');
+      inputPwd.classList.add('border-red-400', 'focus:ring-red-300');
+      inputPwd.classList.remove('border-slate-300');
+    }
+
+    function clearLoginError() {
+      loginErrBox.classList.add('hidden');
+      loginErrBox.classList.remove('flex');
+      inputPwd.classList.remove('border-red-400', 'focus:ring-red-300');
+      inputPwd.classList.add('border-slate-300');
+    }
+
+    [inputEmail, inputPwd].forEach((el) => {
+      el.addEventListener('input', clearLoginError);
+    });
+
+    btnTogglePassword.addEventListener('click', () => {
+      const visible = inputPwd.type === 'text';
+      inputPwd.type = visible ? 'password' : 'text';
+      btnTogglePassword.textContent = visible ? 'Hiện' : 'Ẩn';
+      inputPwd.focus();
+    });
+
+    forgotLink.addEventListener('click', () => {
+      const email = inputEmail.value.trim();
+      forgotLink.href = email ? `forgot-password.html?email=${encodeURIComponent(email)}` : 'forgot-password.html';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      clearLoginError();
+      btnLogin.disabled = true;
+      btnLogin.textContent = 'Đang đăng nhập...';
+      try {
+        const user = await Auth.login(fd.get('email'), fd.get('password'));
+        Auth.redirectByRole(user);
+      } catch (ex) {
+        showLoginError(ex.message || 'Đăng nhập thất bại. Vui lòng thử lại.');
+        btnLogin.disabled = false;
+        btnLogin.textContent = 'Đăng nhập';
+        inputPwd.focus();
+      }
+    });
+  </script>
+</body>
+</html>

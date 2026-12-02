@@ -1,0 +1,401 @@
+/* ============================================================
+   Study Planner — Global CSS Design System
+   ============================================================ */
+
+/* ---------- Base / Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.font-inter {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Safe area for mobile nav ---------- */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+}
+
+/* ---------- Form focus ring ---------- */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+  border-color: #2563eb;
+}
+
+/* ============================================================
+   LANDING PAGE COMPONENTS
+   ============================================================ */
+
+/* ---- Header ---- */
+.sp-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+/* ---- Button — Ghost (outline) ---- */
+.sp-btn-ghost {
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  background: transparent;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.sp-btn-ghost:hover {
+  background: #f8fafc;
+  border-color: #bfdbfe;
+  color: #2563eb;
+}
+
+/* ---- Button — Primary ---- */
+.sp-btn-primary {
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid transparent;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.sp-btn-primary:hover {
+  background: #1d4ed8;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ---- Hero Section ---- */
+.sp-hero-section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(170deg, #eff6ff 0%, #ffffff 55%, #f8fafc 100%);
+  padding: 80px 0 96px;
+}
+
+@media (max-width: 640px) {
+  .sp-hero-section {
+    padding: 56px 0 72px;
+  }
+}
+
+/* Decorative background blobs */
+.sp-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.38;
+}
+.sp-blob-1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, #bfdbfe 0%, #e0f2fe 60%, transparent 100%);
+  top: -160px;
+  right: -80px;
+}
+.sp-blob-2 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #ddd6fe 0%, #ede9fe 60%, transparent 100%);
+  bottom: -100px;
+  left: -80px;
+}
+
+/* Eyebrow badge */
+.sp-eyebrow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+.sp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3b82f6;
+  animation: sp-pulse 2.4s ease-in-out infinite;
+}
+@keyframes sp-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.45); opacity: 0.65; }
+}
+
+/* Hero title */
+.sp-hero-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+/* Hero description */
+.sp-hero-desc {
+  font-size: clamp(1rem, 2.5vw, 1.175rem);
+  color: #475569;
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0 auto 36px;
+}
+
+/* CTA action row */
+.sp-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+@media (min-width: 480px) {
+  .sp-hero-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* Primary CTA button */
+.sp-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 2px solid transparent;
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.32);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.sp-cta-primary:hover {
+  background: #1d4ed8;
+  box-shadow: 0 8px 26px rgba(37, 99, 235, 0.42);
+  transform: translateY(-2px);
+}
+.sp-cta-primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary CTA button */
+.sp-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 13px 24px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 2px solid #e2e8f0;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.sp-cta-secondary:hover {
+  border-color: #93c5fd;
+  color: #2563eb;
+  background: #f8fafc;
+  transform: translateY(-2px);
+}
+.sp-cta-secondary-light {
+  border-color: rgba(255,255,255,0.35);
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+}
+.sp-cta-secondary-light:hover {
+  background: rgba(255,255,255,0.28);
+  border-color: rgba(255,255,255,0.6);
+  color: #fff;
+}
+
+/* Trust text */
+.sp-trust-text {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Features Section ---- */
+.sp-features-section {
+  padding: 80px 0 88px;
+  background: #ffffff;
+}
+
+/* Section heading */
+.sp-section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.sp-section-desc {
+  font-size: 1.0625rem;
+  color: #64748b;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Feature cards grid */
+.sp-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .sp-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .sp-features-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Feature card */
+.sp-feature-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: default;
+}
+.sp-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px -12px rgba(37, 99, 235, 0.15),
+              0 6px 14px -4px rgba(15, 23, 42, 0.07);
+  border-color: #bfdbfe;
+}
+
+/* Feature icon wrapper */
+.sp-feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+.sp-feature-card:hover .sp-feature-icon {
+  transform: scale(1.08);
+}
+
+.sp-icon-green  { background: #dcfce7; color: #16a34a; }
+.sp-icon-blue   { background: #dbeafe; color: #2563eb; }
+.sp-icon-amber  { background: #fef3c7; color: #d97706; }
+.sp-icon-indigo { background: #e0e7ff; color: #4f46e5; }
+
+.sp-feature-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+.sp-feature-desc {
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+
+/* ---- CTA Bottom Section ---- */
+.sp-cta-section {
+  padding: 80px 0 88px;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #3b82f6 100%);
+  position: relative;
+  overflow: hidden;
+}
+.sp-cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  pointer-events: none;
+}
+
+.sp-cta-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.sp-cta-desc {
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.65;
+}
+
+/* ---- Footer ---- */
+.sp-footer {
+  padding: 28px 0;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ============================================================
+   APP SHELL (Authenticated pages)
+   ============================================================ */
+
+/* Hover card — used in app pages */
+.hover-card {
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+.hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 28px -10px rgba(37, 99, 235, 0.18),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08);
+  border-color: rgb(147 197 253);
+}
+.hover-card:hover .hover-card-icon {
+  transform: scale(1.08);
+}
+.hover-card-icon {
+  transition: transform 0.22s ease;
+}

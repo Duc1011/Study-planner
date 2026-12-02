@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng ký | Study Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="../assets/css/app.css" />
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 to-slate-100 flex items-center justify-center p-4">
+  <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
+    <a href="../index.html" class="mb-6 inline-block" id="reg-brand"></a>
+    <h1 class="text-2xl font-bold text-slate-900">Đăng ký</h1>
+    <p class="text-sm text-slate-500 mt-1">Tạo tài khoản sinh viên</p>
+
+    <form id="register-form" class="mt-6 space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Họ tên</label>
+        <input type="text" name="fullName" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mã sinh viên</label>
+        <input type="text" name="studentCode" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg" placeholder="SV2021..." />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+        <input type="email" name="email" required class="w-full px-3 py-2.5 border border-slate-300 rounded-lg" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+        <input type="password" name="password" required minlength="6" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg" />
+      </div>
+      <p id="reg-error" class="text-sm text-red-600 hidden"></p>
+      <button type="submit" class="w-full py-2.5 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700">Tạo tài khoản</button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-slate-500">
+      Đã có tài khoản?
+      <a href="login.html" class="text-blue-600 font-medium hover:underline">Đăng nhập</a>
+    </p>
+  </div>
+
+  <script src="../assets/js/ui.js"></script>
+  <script>document.getElementById('reg-brand').innerHTML = brandMark('md');</script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/constants.js"></script>
+  <script src="../assets/js/store.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script>
+    Store.load();
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd  = new FormData(e.target);
+      const err = document.getElementById('reg-error');
+      const btn = e.target.querySelector('button[type=submit]');
+      err.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Đang tạo tài khoản...';
+      try {
+        const user = await Auth.register({
+          email:       fd.get('email'),
+          password:    fd.get('password'),
+          fullName:    fd.get('fullName'),
+          studentCode: fd.get('studentCode'),
+        });
+        Auth.redirectByRole(user);
+      } catch (ex) {
+        err.textContent = ex.message || 'Đăng ký thất bại. Vui lòng thử lại.';
+        err.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Tạo tài khoản';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Runtime/generated files
+backend/dev-mail-outbox/*
+!backend/dev-mail-outbox/.gitignore
+!backend/dev-mail-outbox/.gitkeep
+backend/public/uploads/avatars/*
+!backend/public/uploads/avatars/.gitkeep
+
+# Logs and caches
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

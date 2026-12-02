@@ -1,0 +1,210 @@
+// Prisma schema 
+// Chay: npx prisma db push && npx prisma generate
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+enum TaskType {
+  ASSIGNMENT
+  EXAM
+  PROJECT
+  PERSONAL
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TaskStatus {
+  TODO
+  IN_PROGRESS
+  DONE
+  CANCELLED
+}
+
+enum NotificationType {
+  REMINDER
+  SYSTEM
+}
+
+enum EventType {
+  CLASS
+  EXAM
+  DEADLINE
+  PERSONAL
+  OTHER
+}
+
+enum EventSource {
+  GOOGLE_ICS
+  MANUAL
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  studentCode  String?
+  avatar       String?
+  role         Role     @default(STUDENT)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  subjects       Subject[]
+  tasks          Task[]
+  classSchedules ClassSchedule[]
+  exams          Exam[]
+  notifications  Notification[]
+  calendarEvents CalendarEvent[]
+
+  @@map("users")
+}
+
+model Subject {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  name      String
+  code      String?
+  color     String   @default("#3B82F6")
+  semester  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks          Task[]
+  classSchedules ClassSchedule[]
+  exams          Exam[]
+
+  @@unique([userId, code])
+  @@index([userId])
+  @@map("subjects")
+}
+
+model Task {
+  id          String       @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String       @db.ObjectId
+  subjectId   String?      @db.ObjectId
+  title       String
+  description String?
+  type        TaskType     @default(ASSIGNMENT)
+  priority    TaskPriority @default(MEDIUM)
+  status      TaskStatus   @default(TODO)
+  dueDate     DateTime?
+  completedAt DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject       Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  notifications Notification[]
+
+  @@index([userId, status])
+  @@index([userId, dueDate])
+  @@index([userId, subjectId])
+  @@index([subjectId])
+  @@map("tasks")
+}
+
+model ClassSchedule {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  subjectId String   @db.ObjectId
+  dayOfWeek Int
+  startTime String
+  endTime   String
+  room      String?
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dayOfWeek])
+  @@index([userId, subjectId])
+  @@index([subjectId])
+  @@map("class_schedules")
+}
+
+model Exam {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  subjectId String   @db.ObjectId
+  examDate  DateTime
+  room      String?
+  note      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([userId, examDate])
+  @@index([userId, subjectId])
+  @@index([subjectId])
+  @@map("exams")
+}
+
+model Notification {
+  id                  String           @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String           @db.ObjectId
+  taskId              String?          @db.ObjectId
+  calendarEventId     String?          @db.ObjectId  // ID của CalendarEvent (dùng để check trùng cron)
+  message             String
+  type                NotificationType
+  remindBeforeMinutes Int?
+  isRead              Boolean          @default(false)
+  scheduledAt         DateTime
+  createdAt           DateTime         @default(now())
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task Task? @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+  @@index([userId, scheduledAt])
+  @@index([taskId])
+  @@index([calendarEventId])
+  @@index([scheduledAt])
+  @@map("notifications")
+}
+
+model CalendarEvent {
+  id             String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String      @db.ObjectId
+  subjectId      String?     @db.ObjectId
+  icsUid         String?     // UID từ file .ics — dùng để chống trùng
+  title          String
+  description    String?
+  location       String?
+  startAt        DateTime
+  endAt          DateTime
+  isAllDay       Boolean     @default(false)
+  eventType      EventType   @default(OTHER)
+  source         EventSource @default(MANUAL)
+  recurrenceRule String?     // RRULE từ .ics
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, icsUid])   // chống trùng khi import nhiều lần
+  @@index([userId, eventType])
+  @@index([userId, startAt])
+  @@map("calendar_events")
+}

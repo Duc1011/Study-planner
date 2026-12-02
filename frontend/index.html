@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Planner — Quản lý học tập sinh viên</title>
+  <meta name="description" content="Theo dõi deadline, lịch học, lịch thi và nhắc việc trên một nền tảng duy nhất dành cho sinh viên." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-white text-slate-800 font-inter antialiased">
+
+  <!-- ========== HEADER ========== -->
+  <header class="sp-header sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center gap-2.5 select-none" id="header-brand"></a>
+
+      <!-- Nav actions -->
+      <nav class="flex items-center gap-2 sm:gap-3">
+        <a href="pages/login.html"
+           id="btn-header-login"
+           class="sp-btn-ghost px-4 py-2 text-sm font-medium rounded-lg">
+          Đăng nhập
+        </a>
+        <a href="pages/register.html"
+           id="btn-header-register"
+           class="sp-btn-primary px-4 py-2 text-sm font-medium rounded-lg">
+          Đăng ký
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="sp-hero-section">
+      <!-- Background decorative blobs -->
+      <div class="sp-blob sp-blob-1" aria-hidden="true"></div>
+      <div class="sp-blob sp-blob-2" aria-hidden="true"></div>
+
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center relative z-10">
+        <!-- Eyebrow badge -->
+        <div class="sp-eyebrow-badge">
+          <span class="sp-dot"></span>
+          Dành riêng cho sinh viên
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="sp-hero-title">
+          Quản lý công việc<br class="hidden sm:block" />
+          &amp; kế hoạch học tập của bạn
+        </h1>
+
+        <!-- Sub description -->
+        <p class="sp-hero-desc">
+          Theo dõi deadline, lịch học, lịch thi và nhắc việc trên một nền tảng
+          duy nhất dành cho sinh viên.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="sp-hero-actions">
+          <a href="pages/register.html" id="btn-hero-register" class="sp-cta-primary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Đăng ký ngay — Miễn phí
+          </a>
+          <a href="pages/login.html" id="btn-hero-login" class="sp-cta-secondary">
+            Đăng nhập
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Trust signals -->
+        <p class="sp-trust-text">
+          Không cần thẻ tín dụng &nbsp;·&nbsp; Dữ liệu an toàn &nbsp;·&nbsp; Giao diện tiếng Việt
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== FEATURES SECTION ========== -->
+    <section class="sp-features-section" id="tinh-nang">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+
+        <!-- Section heading -->
+        <div class="text-center mb-12">
+          <h2 class="sp-section-title">Tính năng chính</h2>
+          <p class="sp-section-desc">
+            Tất cả công cụ một sinh viên cần để quản lý và theo dõi việc học hiệu quả.
+          </p>
+        </div>
+
+        <!-- Feature cards grid -->
+        <div class="sp-features-grid">
+
+          <!-- Card 1 -->
+          <article class="sp-feature-card" id="feature-task">
+            <div class="sp-feature-icon sp-icon-green">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="sp-feature-title">Công việc &amp; Deadline</h3>
+            <p class="sp-feature-desc">
+              Quản lý bài tập, đồ án và công việc cá nhân với thứ tự ưu tiên,
+              trạng thái tiến độ và thời hạn hoàn thành rõ ràng.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="sp-feature-card" id="feature-schedule">
+            <div class="sp-feature-icon sp-icon-blue">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+            </div>
+            <h3 class="sp-feature-title">Lịch học &amp; Lịch thi</h3>
+            <p class="sp-feature-desc">
+              Theo dõi thời khóa biểu hàng tuần và lịch thi theo từng môn học.
+              Tất cả hiển thị trực quan trên một trang lịch tổng hợp.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="sp-feature-card" id="feature-notify">
+            <div class="sp-feature-icon sp-icon-amber">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+              </svg>
+            </div>
+            <h3 class="sp-feature-title">Nhắc việc thông minh</h3>
+            <p class="sp-feature-desc">
+              Hệ thống tự động cảnh báo trước khi công việc hoặc lịch thi đến
+              hạn. Không còn lo bỏ sót bài tập hay lịch thi quan trọng.
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="sp-feature-card" id="feature-stats">
+            <div class="sp-feature-icon sp-icon-indigo">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <h3 class="sp-feature-title">Thống kê tiến độ</h3>
+            <p class="sp-feature-desc">
+              Theo dõi số công việc đã hoàn thành, đang thực hiện và quá hạn.
+              Dashboard tổng quan giúp bạn nắm rõ tình trạng học tập của mình.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="sp-cta-section">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+        <h2 class="sp-cta-title">Sẵn sàng bắt đầu?</h2>
+        <p class="sp-cta-desc">
+          Tạo tài khoản miễn phí và kiểm soát việc học của bạn ngay hôm nay.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="pages/register.html" class="sp-cta-primary">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+            </svg>
+            Tạo tài khoản ngay
+          </a>
+          <a href="pages/login.html" class="sp-cta-secondary sp-cta-secondary-light">
+            Đăng nhập
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="sp-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div id="footer-brand"></div>
+        <p class="text-sm text-slate-400">
+          &copy; 2026 Study Planner &nbsp;&mdash;&nbsp; Đồ án môn học
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/ui.js"></script>
+  <script>
+    // Render brand logo
+    document.getElementById('header-brand').innerHTML = brandMark('md');
+    document.getElementById('footer-brand').innerHTML = brandMark('sm', false);
+  </script>
+</body>
+</html>
